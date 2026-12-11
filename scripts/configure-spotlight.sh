@@ -43,7 +43,7 @@ if [ -z "$existing" ]; then
 fi
 
 for path in "${EXCLUSIONS[@]}"; do
-  if printf '%s\n' "$existing" | grep -Fxq "    $path"; then
+  if grep -Fxq "    $path" <<< "$existing"; then
     continue
   fi
   sudo /usr/libexec/PlistBuddy -c "Add :Exclusions: string $path" "$PLIST"
