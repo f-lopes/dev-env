@@ -300,6 +300,29 @@ case "$login_shell" in
     *) fail "login shell is '$login_shell', expected zsh" ;;
 esac
 
+spotlight_plist="/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist"
+spotlight_exclusions=(
+    "$HOME/.agent"
+    "$HOME/.agents"
+    "$HOME/.claude"
+    "$HOME/.cline"
+    "$HOME/.codex"
+    "$HOME/.cursor"
+    "$HOME/.gemini"
+    "$HOME/.junie"
+    "$HOME/work/git"
+)
+if sudo -n test -f "$spotlight_plist"; then
+    exclusions_dump="$(sudo -n /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" 2>/dev/null || true)"
+    for path in "${spotlight_exclusions[@]}"; do
+        count="$(printf '%s\n' "$exclusions_dump" | grep -Fxc "    $path" || true)"
+        [ "$count" -eq 1 ] || fail "Spotlight exclusion '$path' expected once, found $count times"
+    done
+    echo "✓ ${#spotlight_exclusions[@]} Spotlight exclusions configured"
+else
+    echo "→ Spotlight VolumeConfiguration.plist not accessible without password; skipping check"
+fi
+
 echo ""
 echo "=== Idempotency: second bootstrap run ==="
 mise bootstrap --yes
@@ -307,6 +330,15 @@ mise bootstrap --yes
 repo_count=$(git -C "$HOME/.local/share/chezmoi" rev-parse --is-inside-work-tree 2>/dev/null || echo 'false')
 [ "$repo_count" = "true" ] || fail "dotfiles checkout is not a git work tree after the second run"
 echo "✓ dotfiles checkout intact after the second bootstrap"
+
+if sudo -n test -f "$spotlight_plist"; then
+    exclusions_dump="$(sudo -n /usr/libexec/PlistBuddy -c "Print :Exclusions" "$spotlight_plist" 2>/dev/null || true)"
+    for path in "${spotlight_exclusions[@]}"; do
+        count="$(printf '%s\n' "$exclusions_dump" | grep -Fxc "    $path" || true)"
+        [ "$count" -eq 1 ] || fail "Spotlight exclusion '$path' duplicated after second run (count=$count)"
+    done
+    echo "✓ Spotlight exclusions idempotent after the second bootstrap"
+fi
 
 echo ""
 echo "=== Installed Tools ==="
