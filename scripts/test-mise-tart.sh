@@ -31,6 +31,7 @@ set -euo pipefail
 # --- Configuration ---
 VM_NAME="mise-test-$(date +%Y%m%d-%H%M%S)"
 MEMORY_MB=16384  # 16 GB in megabytes
+DISK_SIZE_GB=80  # 80 GB virtual disk (50 GB default fills up during global mise install)
 TIMEOUT=600  # Max seconds to wait for SSH
 SSH_USER="admin"
 SSH_PASS="admin"  # gitleaks:allow — default password for ephemeral Cirrus Labs base images
@@ -164,7 +165,7 @@ echo "→ VM name: $VM_NAME"
 echo "→ Memory: $((MEMORY_MB / 1024))GB"
 
 tart clone "$IMAGE" "$VM_NAME"
-tart set "$VM_NAME" --memory "$MEMORY_MB"
+tart set "$VM_NAME" --memory "$MEMORY_MB" --disk-size "$DISK_SIZE_GB"
 tart run "$VM_NAME" --no-graphics &
 
 TART_PID=$!
@@ -197,6 +198,14 @@ echo "=== Step 3: Installing mise in the VM ==="
 
 ssh_to_vm << 'REMOTE_SCRIPT'
 set -euo pipefail
+
+echo "→ Expanding APFS container to use full ${DISK_SIZE_GB:-80}GB disk..."
+printf 'y\n' | sudo diskutil repairDisk disk0 >/dev/null 2>&1 || true
+APFS_STORE=$(diskutil info / | awk -F': *' '/APFS Physical Store/{print $2}')
+if [ -n "$APFS_STORE" ]; then
+    sudo diskutil apfs resizeContainer "$APFS_STORE" 0 || true
+fi
+df -h /
 
 echo "→ Installing mise..."
 curl https://mise.run | sh
