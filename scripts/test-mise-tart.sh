@@ -144,6 +144,8 @@ ssh_to_vm() {
     sshpass -p "$SSH_PASS" ssh \
         -o StrictHostKeyChecking=no \
         -o UserKnownHostsFile=/dev/null \
+        -o PubkeyAuthentication=no \
+        -o PreferredAuthentications=password \
         -o ConnectTimeout=5 \
         "${SSH_USER}@${ip}" "$@"
 }
