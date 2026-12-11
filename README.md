@@ -103,10 +103,23 @@ installed, so a project can switch to another one without a download.
   env var.
 - **`[bootstrap.user]`** sets zsh as the login shell.
 - **post-packages hook** installs Oh My Zsh and, on macOS, the Hack and
-  JetBrains Mono Nerd Fonts and the dev.fast Whiteboard cask (non-fatal).
+  JetBrains Mono Nerd Fonts, the dev.fast Whiteboard cask (non-fatal), and
+  Spotlight folder exclusions (`scripts/configure-spotlight.sh`).
 - **post-tools hook** loads Homebrew's environment, checks that 1Password is
   usable, runs `chezmoi apply` against the cloned source, then runs
   `mise install` from `$HOME` to install the global tools.
+
+### Spotlight Exclusions (macOS)
+
+`scripts/configure-spotlight.sh` idempotently excludes noisy directories
+(coding agent state folders and `~/work/git`) from Spotlight indexing in
+`/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist`. It runs
+automatically during `mise bootstrap` on macOS (skipping gracefully if `sudo`
+cannot prompt in non-interactive mode) and can be re-applied anytime with:
+
+```sh
+mise run spotlight-exclusions
+```
 
 ### 1Password
 
@@ -170,7 +183,13 @@ Test your mise setup in an ephemeral macOS VM using [tart.run](https://tart.run)
 
 ### Automated Test Script
 
-The easiest way to test is using the provided shell script:
+You can run the local lint suite (same checks as CI) with:
+
+```bash
+mise run lint
+```
+
+The easiest way to test the full bootstrap is using the provided shell script (or `mise run test-vm`):
 
 ```bash
 # Test on macOS 26 (Tahoe) — default
