@@ -101,6 +101,10 @@ run = """
     brew install --cask devdotfast/tap/whiteboard || true
     echo "✓ Whiteboard installed"
   fi
+
+  if [[ "$(uname)" == "Darwin" ]] && [ -x ./scripts/configure-spotlight.sh ]; then
+    ./scripts/configure-spotlight.sh || true
+  fi
 """
 
 [bootstrap.hooks.post-tools]
@@ -138,3 +142,22 @@ run = """
     (cd "$HOME" && mise install) && echo "✓ global mise tools installed"
   fi
 """
+
+# =============================================================================
+# Tasks
+# =============================================================================
+
+[tasks.spotlight-exclusions]
+description = "Configure Spotlight folder exclusions on macOS"
+run = "./scripts/configure-spotlight.sh"
+
+[tasks.lint]
+description = "Lint shell scripts and validate the bootstrap manifest (mirrors CI)"
+run = [
+  "mise x aqua:koalaman/shellcheck -- shellcheck scripts/*.sh .githooks/pre-commit",
+  "mise bootstrap --dry-run --skip tools",
+]
+
+[tasks.test-vm]
+description = "Test the full bootstrap in an ephemeral macOS Tart VM"
+run = "./scripts/test-mise-tart.sh"
