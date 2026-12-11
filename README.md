@@ -192,11 +192,8 @@ mise run lint
 The easiest way to test the full bootstrap is using the provided shell script (or `mise run test-vm`):
 
 ```bash
-# Test on macOS 26 (Tahoe) — default
+# Test on macOS 27 (Golden Gate) — default
 ./scripts/test-mise-tart.sh
-
-# Test on macOS 27 (Golden Gate)
-./scripts/test-mise-tart.sh golden-gate
 
 # Keep the VM running after the test (for manual inspection)
 ./scripts/test-mise-tart.sh --no-cleanup
@@ -308,15 +305,6 @@ Alternatively, you can run the VM manually:
 ```bash
 VM_NAME="mise-test"
 tart clone ghcr.io/cirruslabs/macos-golden-gate-base "$VM_NAME"
-tart set "$VM_NAME" --memory 16384
-tart run "$VM_NAME" --no-graphics &
-```
-
-#### macOS 26 (Tahoe)
-
-```bash
-VM_NAME="mise-test"
-tart clone ghcr.io/cirruslabs/macos-tahoe-base "$VM_NAME"
 tart set "$VM_NAME" --memory 16384
 tart run "$VM_NAME" --no-graphics &
 ```

@@ -3,13 +3,12 @@
 # test-mise-tart.sh — Test the mise development environment in an ephemeral macOS VM
 #
 # Usage:
-#   ./scripts/test-mise-tart.sh [-n|--no-cleanup] [tahoe|golden-gate]
+#   ./scripts/test-mise-tart.sh [-n|--no-cleanup] [golden-gate]
 #
 # Examples:
-#   ./scripts/test-mise-tart.sh                 # Defaults to macOS 26 (Tahoe)
+#   ./scripts/test-mise-tart.sh                 # Defaults to macOS 27 (Golden Gate)
 #   ./scripts/test-mise-tart.sh golden-gate     # macOS 27 (Golden Gate)
-#   ./scripts/test-mise-tart.sh tahoe           # macOS 26 (Tahoe)
-#   ./scripts/test-mise-tart.sh -n golden-gate  # Keep the VM running afterwards
+#   ./scripts/test-mise-tart.sh -n              # Keep the VM running afterwards
 #
 # Requirements:
 #   - tart CLI installed (https://tart.run)
@@ -42,15 +41,14 @@ MACOS_VERSION=""
 
 usage() {
     cat <<'USAGE'
-Usage: ./scripts/test-mise-tart.sh [-n|--no-cleanup] [tahoe|golden-gate]
+Usage: ./scripts/test-mise-tart.sh [-n|--no-cleanup] [golden-gate]
 
 Options:
   -n, --no-cleanup  Keep the VM running after the test and print SSH details
   -h, --help        Show this help and exit
 
 Arguments:
-  tahoe | macos26 | 26        macOS 26 (Tahoe), the default
-  golden-gate | macos27 | 27  macOS 27 (Golden Gate)
+  golden-gate | macos27 | 27  macOS 27 (Golden Gate), the default
 USAGE
 }
 
@@ -80,19 +78,15 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-MACOS_VERSION="${MACOS_VERSION:-tahoe}"
+MACOS_VERSION="${MACOS_VERSION:-golden-gate}"
 case "$MACOS_VERSION" in
-    tahoe|macos26|26)
-        IMAGE="ghcr.io/cirruslabs/macos-tahoe-base"
-        echo "→ Using macOS 26 (Tahoe) base image"
-        ;;
     golden-gate|macos27|27|gg)
         IMAGE="ghcr.io/cirruslabs/macos-golden-gate-base"
         echo "→ Using macOS 27 (Golden Gate) base image"
         ;;
     *)
         echo "❌ Unknown macOS version: $MACOS_VERSION" >&2
-        echo "   Supported: tahoe, golden-gate" >&2
+        echo "   Supported: golden-gate" >&2
         exit 1
         ;;
 esac
