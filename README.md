@@ -44,7 +44,7 @@ All layers share mise's data directory, so nothing is downloaded twice.
 ### Global Tools (`~/.config/mise/config.toml`)
 | Tool | Version | Backend |
 |------|---------|---------|
-| Java (Amazon Corretto) | corretto-17 (default), corretto-21, corretto-25 | Core |
+| Java (Amazon Corretto) | corretto-25 (default), corretto-21, corretto-17 | Core |
 | Maven | 3.9.9 | Core |
 | Go | 1.21 | Core |
 | Node | 26 (latest LTS line; needed by `npm:` tools) | Core |
