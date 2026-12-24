@@ -31,7 +31,15 @@ EXCLUSIONS=(
   "$HOME/.codex"
   "$HOME/.cursor"
   "$HOME/.gemini"
+  "$HOME/.gradle"
   "$HOME/.junie"
+  "$HOME/.m2"
+  "$HOME/.orca"
+  "$HOME/.paseo"
+  "$HOME/Library/Application Support/Antigravity"
+  "$HOME/Library/Application Support/Claude"
+  "$HOME/Library/Application Support/Codex"
+  "$HOME/Library/Caches"
   "$HOME/work/git"
 )
 
@@ -52,8 +60,14 @@ for path in "${EXCLUSIONS[@]}"; do
 done
 
 if [ "$changed" -eq 1 ]; then
-  sudo launchctl kickstart -k system/com.apple.metadata.mds
-  echo "✓ Spotlight metadata service reloaded"
+  mdutil_status="$(mdutil -s / 2>/dev/null || true)"
+  if [[ "$mdutil_status" == *"Indexing enabled"* ]]; then
+    sudo mdutil -i off / >/dev/null
+    sudo mdutil -i on / >/dev/null
+    echo "✓ Spotlight indexing reloaded"
+  else
+    echo "✓ Spotlight exclusions updated (indexing is currently disabled)"
+  fi
 else
   echo "✓ Spotlight exclusions already up to date"
 fi

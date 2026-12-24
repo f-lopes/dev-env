@@ -112,7 +112,9 @@ installed, so a project can switch to another one without a download.
 ### Spotlight Exclusions (macOS)
 
 `scripts/configure-spotlight.sh` idempotently excludes noisy directories
-(coding agent state folders and `~/work/git`) from Spotlight indexing in
+(coding agent state folders and `~/Library/Application Support/{Antigravity,Claude,Codex}`,
+build and user caches `~/.gradle`, `~/.m2`, and `~/Library/Caches`, and
+`~/work/git`) from Spotlight indexing in
 `/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist`. It runs
 automatically during `mise bootstrap` on macOS (skipping gracefully if `sudo`
 cannot prompt in non-interactive mode) and can be re-applied anytime with:

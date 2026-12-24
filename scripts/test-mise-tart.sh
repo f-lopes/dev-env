@@ -314,7 +314,15 @@ spotlight_exclusions=(
     "$HOME/.codex"
     "$HOME/.cursor"
     "$HOME/.gemini"
+    "$HOME/.gradle"
     "$HOME/.junie"
+    "$HOME/.m2"
+    "$HOME/.orca"
+    "$HOME/.paseo"
+    "$HOME/Library/Application Support/Antigravity"
+    "$HOME/Library/Application Support/Claude"
+    "$HOME/Library/Application Support/Codex"
+    "$HOME/Library/Caches"
     "$HOME/work/git"
 )
 if sudo -n test -f "$spotlight_plist"; then
