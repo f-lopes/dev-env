@@ -63,6 +63,8 @@ All layers share mise's data directory, so nothing is downloaded twice.
 | httpie-go | latest | Aqua |
 | Junie CLI | latest | npm |
 | Codex CLI | latest | npm |
+| TypeScript (`tsc`, `tsserver`) | 6 | npm |
+| TypeScript Language Server (`typescript-language-server`) | latest | npm |
 | crit | 0.23.3 (pinned) | GitHub |
 
 crit and its agent wiring (Claude Code plugin, Codex and Junie skills) come
@@ -81,6 +83,7 @@ installed, so a project can switch to another one without a download.
 
 **macOS (Homebrew):**
 - zsh, git, htop
+- **jdtls**: Eclipse JDT Language Server (Java LSP)
 - **Vagrant**: Homebrew cask
 - **OrbStack**: replaces Docker Desktop and provides the `docker` and
   `docker-compose` CLIs (linked on the app's first launch)
@@ -214,8 +217,10 @@ The script will:
 4. Clone this repository and run `mise bootstrap --yes`
 5. Assert that `~/.zshrc` and the `~/.config/zsh/zsh.d/` fragments were applied,
    that `chezmoi source-path` resolves, that the global tools (`java`, `mvn`,
-   `kubectl`, `node`, `starship`, `zellij`, `chezmoi`, `op`, `git`) resolve in
-   a login shell, that `java`, `mvn` and `kubectl` also resolve in a
+   `kubectl`, `node`, `starship`, `zellij`, `chezmoi`, `op`, `git`, `jdtls`,
+   `tsc`, `typescript-language-server`) resolve in
+   a login shell, that `java`, `mvn`, `kubectl`, `jdtls`, and
+   `typescript-language-server` also resolve in a
    non-interactive login shell, that `~/.ssh/config` was rendered (without the
    1Password hosts, since the VM has no account), that `crit` resolves and its
    skills are in `~/.agents/skills/` (plus the Claude Code plugin when `claude`

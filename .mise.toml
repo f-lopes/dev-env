@@ -39,6 +39,7 @@ chezmoi = "latest"                              # Dotfiles manager (applies the 
 "brew:zsh" = { version = "latest", os = "macos" }
 "brew:git" = { version = "latest", os = "macos" }
 "brew:htop" = { version = "latest", os = "macos" }
+"brew:jdtls" = { version = "latest", os = "macos" }              # Eclipse JDT Language Server (Java LSP)
 "brew-cask:vagrant" = { version = "latest", os = "macos" }       # Cask, not a formula
 "brew-cask:orbstack" = { version = "latest", os = "macos" }      # Replaces Docker Desktop; bundles Docker CLI
 "brew-cask:raycast" = { version = "latest", os = "macos" }       # macOS launcher app
