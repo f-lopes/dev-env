@@ -36,6 +36,7 @@ EXCLUSIONS=(
   "$HOME/.m2"
   "$HOME/.orca"
   "$HOME/.paseo"
+  "$HOME/Library/Android/sdk"
   "$HOME/Library/Application Support/Antigravity"
   "$HOME/Library/Application Support/Claude"
   "$HOME/Library/Application Support/Codex"

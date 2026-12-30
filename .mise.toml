@@ -50,6 +50,8 @@ chezmoi = "latest"                              # Dotfiles manager (applies the 
 # Install manually: brew install --cask warp
 "brew-cask:1password" = { version = "latest", os = "macos" }     # 1Password app (needed for op's app integration)
 "brew-cask:1password-cli" = { version = "latest", os = "macos" } # 1Password CLI (op command)
+"brew-cask:android-platform-tools" = { version = "latest", os = "macos" }     # Android adb & fastboot
+"brew-cask:android-commandlinetools" = { version = "latest", os = "macos" }   # Android sdkmanager & avdmanager
 
 # Linux packages
 "apt:zsh" = { version = "latest", os = "linux" }

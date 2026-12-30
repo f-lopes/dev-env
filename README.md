@@ -89,6 +89,7 @@ installed, so a project can switch to another one without a download.
   `docker-compose` CLIs (linked on the app's first launch)
 - **Raycast**: macOS launcher app
 - **1Password** and **1Password CLI**: the app and the `op` command
+- **Android Platform-Tools** (`adb`, `fastboot`) and **Android Command-line Tools** (`sdkmanager`, `avdmanager`): Homebrew casks for Android builds and device debugging
 - **Ghostty**: modern terminal emulator
 - **Whiteboard** ([dev.fast](https://dev.fast/install)): cask from the
   third-party tap `devdotfast/tap`. The post-packages hook installs it, because
@@ -116,6 +117,7 @@ installed, so a project can switch to another one without a download.
 
 `scripts/configure-spotlight.sh` idempotently excludes noisy directories
 (coding agent state folders and `~/Library/Application Support/{Antigravity,Claude,Codex}`,
+Android SDK `~/Library/Android/sdk`,
 build and user caches `~/.gradle`, `~/.m2`, and `~/Library/Caches`, and
 `~/work/git`) from Spotlight indexing in
 `/System/Volumes/Data/.Spotlight-V100/VolumeConfiguration.plist`. It runs
@@ -218,9 +220,9 @@ The script will:
 5. Assert that `~/.zshrc` and the `~/.config/zsh/zsh.d/` fragments were applied,
    that `chezmoi source-path` resolves, that the global tools (`java`, `mvn`,
    `kubectl`, `node`, `starship`, `zellij`, `chezmoi`, `op`, `git`, `jdtls`,
-   `tsc`, `typescript-language-server`) resolve in
-   a login shell, that `java`, `mvn`, `kubectl`, `jdtls`, and
-   `typescript-language-server` also resolve in a
+   `tsc`, `typescript-language-server`, `adb`, `sdkmanager`) resolve in
+   a login shell, that `java`, `mvn`, `kubectl`, `jdtls`,
+   `typescript-language-server`, `adb`, and `sdkmanager` also resolve in a
    non-interactive login shell, that `~/.ssh/config` was rendered (without the
    1Password hosts, since the VM has no account), that `crit` resolves and its
    skills are in `~/.agents/skills/` (plus the Claude Code plugin when `claude`

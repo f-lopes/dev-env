@@ -265,14 +265,14 @@ echo "✓ chezmoi source path: $(chezmoi source-path)"
 # Global tools: mise global config (java, mvn, kubectl, node, ...) and
 # Homebrew (op, git, jdtls). docker is not checked: OrbStack only links its CLI on
 # first app launch, which a headless VM never does.
-for tool in java mvn kubectl node starship zellij chezmoi op git jdtls tsc typescript-language-server; do
+for tool in java mvn kubectl node starship zellij chezmoi op git jdtls tsc typescript-language-server adb sdkmanager; do
     zsh -lic "command -v $tool" >/dev/null 2>&1 || fail "$tool does not resolve in a login shell"
     echo "✓ $tool resolves in a login shell"
 done
 
 # The same tools must resolve without an interactive shell (IDEs, zsh -l -c),
 # which relies on the mise shims added by ~/.zprofile.
-for tool in java mvn kubectl jdtls typescript-language-server; do
+for tool in java mvn kubectl jdtls typescript-language-server adb sdkmanager; do
     zsh -lc "command -v $tool" >/dev/null 2>&1 || fail "$tool does not resolve in a non-interactive login shell"
     echo "✓ $tool resolves in a non-interactive login shell"
 done
@@ -319,6 +319,7 @@ spotlight_exclusions=(
     "$HOME/.m2"
     "$HOME/.orca"
     "$HOME/.paseo"
+    "$HOME/Library/Android/sdk"
     "$HOME/Library/Application Support/Antigravity"
     "$HOME/Library/Application Support/Claude"
     "$HOME/Library/Application Support/Codex"
